@@ -1,0 +1,191 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2014 Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus II License Agreement,
+the Altera MegaCore Function License Agreement, or other 
+applicable license agreement, including, without limitation, 
+that your use is for the sole purpose of programming logic 
+devices manufactured by Altera and sold by Altera or its 
+authorized distributors.  Please refer to the applicable 
+agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 256 256)
+	(text "TestScreen" (rect 5 0 51 12)(font "Arial" ))
+	(text "inst" (rect 8 224 20 236)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 10 12)(font "Arial" ))
+		(text "clk" (rect 21 27 31 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "VideoActive" (rect 0 0 50 12)(font "Arial" ))
+		(text "VideoActive" (rect 21 43 71 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "line[8..0]" (rect 0 0 31 12)(font "Arial" ))
+		(text "line[8..0]" (rect 21 59 52 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "pixel[9..0]" (rect 0 0 36 12)(font "Arial" ))
+		(text "pixel[9..0]" (rect 21 75 57 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "pixelclk" (rect 0 0 27 12)(font "Arial" ))
+		(text "pixelclk" (rect 21 91 48 103)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 1))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "SPI_A[19..0]" (rect 0 0 51 12)(font "Arial" ))
+		(text "SPI_A[19..0]" (rect 21 107 72 119)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112)(line_width 3))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "SPI_D[7..0]" (rect 0 0 47 12)(font "Arial" ))
+		(text "SPI_D[7..0]" (rect 21 123 68 135)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128)(line_width 3))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "SPI_W" (rect 0 0 30 12)(font "Arial" ))
+		(text "SPI_W" (rect 21 139 51 151)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144)(line_width 1))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "TestActive" (rect 0 0 44 12)(font "Arial" ))
+		(text "TestActive" (rect 21 155 65 167)(font "Arial" ))
+		(line (pt 0 160)(pt 16 160)(line_width 1))
+	)
+	(port
+		(pt 0 176)
+		(input)
+		(text "frameclk" (rect 0 0 35 12)(font "Arial" ))
+		(text "frameclk" (rect 21 171 56 183)(font "Arial" ))
+		(line (pt 0 176)(pt 16 176)(line_width 1))
+	)
+	(port
+		(pt 0 192)
+		(input)
+		(text "lineclock" (rect 0 0 31 12)(font "Arial" ))
+		(text "lineclock" (rect 21 187 52 199)(font "Arial" ))
+		(line (pt 0 192)(pt 16 192)(line_width 1))
+	)
+	(port
+		(pt 240 32)
+		(output)
+		(text "R[7..0]" (rect 0 0 28 12)(font "Arial" ))
+		(text "R[7..0]" (rect 191 27 219 39)(font "Arial" ))
+		(line (pt 240 32)(pt 224 32)(line_width 3))
+	)
+	(port
+		(pt 240 48)
+		(output)
+		(text "G[7..0]" (rect 0 0 27 12)(font "Arial" ))
+		(text "G[7..0]" (rect 192 43 219 55)(font "Arial" ))
+		(line (pt 240 48)(pt 224 48)(line_width 3))
+	)
+	(port
+		(pt 240 64)
+		(output)
+		(text "B[7..0]" (rect 0 0 25 12)(font "Arial" ))
+		(text "B[7..0]" (rect 194 59 219 71)(font "Arial" ))
+		(line (pt 240 64)(pt 224 64)(line_width 3))
+	)
+	(port
+		(pt 240 80)
+		(output)
+		(text "NumberOfpixels[9..0]" (rect 0 0 84 12)(font "Arial" ))
+		(text "NumberOfpixels[9..0]" (rect 135 75 219 87)(font "Arial" ))
+		(line (pt 240 80)(pt 224 80)(line_width 3))
+	)
+	(port
+		(pt 240 112)
+		(output)
+		(text "RAM_A[18..0]" (rect 0 0 62 12)(font "Arial" ))
+		(text "RAM_A[18..0]" (rect 157 107 219 119)(font "Arial" ))
+		(line (pt 240 112)(pt 224 112)(line_width 3))
+	)
+	(port
+		(pt 240 128)
+		(output)
+		(text "RAM_CS" (rect 0 0 43 12)(font "Arial" ))
+		(text "RAM_CS" (rect 176 123 219 135)(font "Arial" ))
+		(line (pt 240 128)(pt 224 128)(line_width 1))
+	)
+	(port
+		(pt 240 144)
+		(output)
+		(text "RAM_OE" (rect 0 0 44 12)(font "Arial" ))
+		(text "RAM_OE" (rect 175 139 219 151)(font "Arial" ))
+		(line (pt 240 144)(pt 224 144)(line_width 1))
+	)
+	(port
+		(pt 240 160)
+		(output)
+		(text "RAM_WR" (rect 0 0 49 12)(font "Arial" ))
+		(text "RAM_WR" (rect 170 155 219 167)(font "Arial" ))
+		(line (pt 240 160)(pt 224 160)(line_width 1))
+	)
+	(port
+		(pt 240 176)
+		(output)
+		(text "probe" (rect 0 0 22 12)(font "Arial" ))
+		(text "probe" (rect 197 171 219 183)(font "Arial" ))
+		(line (pt 240 176)(pt 224 176)(line_width 1))
+	)
+	(port
+		(pt 240 192)
+		(output)
+		(text "SOUND_PWM" (rect 0 0 64 12)(font "Arial" ))
+		(text "SOUND_PWM" (rect 155 187 219 199)(font "Arial" ))
+		(line (pt 240 192)(pt 224 192)(line_width 1))
+	)
+	(port
+		(pt 240 208)
+		(output)
+		(text "Data_to_send[7..0]" (rect 0 0 76 12)(font "Arial" ))
+		(text "Data_to_send[7..0]" (rect 143 203 219 215)(font "Arial" ))
+		(line (pt 240 208)(pt 224 208)(line_width 3))
+	)
+	(port
+		(pt 240 96)
+		(bidir)
+		(text "RAM_D[7..0]" (rect 0 0 57 12)(font "Arial" ))
+		(text "RAM_D[7..0]" (rect 162 91 219 103)(font "Arial" ))
+		(line (pt 240 96)(pt 224 96)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 224 224)(line_width 1))
+	)
+)
