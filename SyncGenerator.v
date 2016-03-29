@@ -1,4 +1,4 @@
-module SyncGenerator(clk, sync, NrOfPixels, pixel, line, videoActive, pixelclk, frameclock, lineclock);
+module SyncGenerator(clk, sync, NrOfPixels, pixel, line, videoActive, pixelclk, frameclock, lineclock, CycleCounter);
 
 input wire clk;
 output reg sync = 1;
@@ -12,7 +12,7 @@ output reg lineclock = 0;
 
 reg[7:0]State = 8'd0;	//0 - 
 
-reg[9:0]CycleCounter = 10'd0;
+output reg[7:0]CycleCounter = 8'd0;
 
 reg[16:0]Counter = 17'd0;
 
@@ -32,15 +32,21 @@ begin
 	pixel <= pixel;
 	line <= line;
 	pixelclk <= 0;//pixelclk;
+
+	if(Counter == 17'd980)
+	begin
+		lineclock <= 1;
+	end
+
 	
 	case(State)
 	8'd0: //First phase of vertical sync
 	begin
-		if(Counter == 17'd980)
+/*		if(Counter == 17'd980)
 		begin
 			lineclock <= 1;
 		end;
-
+*/
 		line <= 0;
 		if(Counter < 17'd207) sync <= 0;
 		else if (Counter < 17'd2880) sync <= 1;
@@ -48,7 +54,7 @@ begin
 		else if (Counter < 17'd5760) sync <= 1;
 		else
 		begin
-			lineclock <= 1;
+			//lineclock <= 1;
 			if(CycleCounter >= 2)
 			begin
 				CycleCounter <= 10'd0;
@@ -65,18 +71,18 @@ begin
 	
 	8'd1: //Second pass of vertical sync
 	begin
-		if(Counter == 17'd980)
+/*		if(Counter == 17'd980)
 		begin
 			lineclock <= 1;
 		end;
-	
+	*/
 		if(Counter < 17'd2457) sync <= 0;
 		else if (Counter < 17'd2880) sync <= 1;
 		else if (Counter < 17'd5337) sync <= 0;
 		else if (Counter < 17'd5760) sync <= 1;
 		else
 		begin
-			lineclock <= 1;
+			//lineclock <= 1;
 			if(CycleCounter >= 2)
 			begin
 				CycleCounter <= 10'd0;
@@ -93,11 +99,11 @@ begin
 	
 	8'd2: //Third pass of vertical sync
 	begin
-		if(Counter == 17'd980)
+/*		if(Counter == 17'd980)
 		begin
 			lineclock <= 1;
 		end;
-				
+	*/			
 		if(Counter < 17'd207) sync <= 0;
 		else if (Counter < 17'd2880) sync <= 1;
 		else if (Counter < 17'd3087) sync <= 0;
@@ -120,11 +126,11 @@ begin
 	
 	8'd3: //This is a "real" video line
 	begin
-		if(Counter == 17'd980)
+/*		if(Counter == 17'd980)
 		begin
 			lineclock <= 1;
 		end;
-
+*/
 		if(Counter < 17'd423)
 		begin
 			sync <= 0;

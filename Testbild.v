@@ -1,4 +1,4 @@
-module TestScreen(clk, VideoActive, line, pixel, R, G, B, NumberOfpixels, pixelclk, SPI_A, SPI_D, SPI_W, RAM_D, RAM_A, RAM_CS, RAM_OE, RAM_WR, TestActive, probe, frameclk, SOUND_PWM, Data_to_send, lineclock);
+module TestScreen(clk, VideoActive, line, pixel, R, G, B, NumberOfpixels, pixelclk, SPI_A, SPI_D, SPI_W, RAM_D, RAM_A, RAM_CS, RAM_OE, RAM_WR, TestActive, probe, frameclk, SOUND_PWM, Data_to_send, lineclock, CycleCounter);
 
 output reg[7:0] Data_to_send;
 
@@ -14,7 +14,7 @@ output reg[7:0] G;
 output reg[7:0] B;
 input wire pixelclk;
 input wire lineclock;
-
+input wire[7:0] CycleCounter;
 
 
 reg frameclk_c = 0;
@@ -37,33 +37,33 @@ output reg[9:0] NumberOfpixels = 10'd320;
 input wire TestActive;
 
 //Graphic layers data
-reg[8:0] X_OFFSET[2:0];// = {9'b000000000, 9'b000000000, 9'b000000000};
-reg[7:0] Y_OFFSET[2:0];// = {8'b00000000, 8'b00000000, 8'b00000000};
-//reg[8:0] L2_X_OFFSET = 9'b000000000;
-//reg[7:0] L2_Y_OFFSET = 8'b00000000;
-//reg[8:0] L3_X_OFFSET = 9'b000000000;
-//reg[7:0] L3_Y_OFFSET = 8'b00000000;
+reg[8:0] X_OFFSET[2:0];
+reg[7:0] Y_OFFSET[2:0];
 
-reg[8:0] X_TOPLEFT[2:0];// = {9'b000000000, 9'b000000000, 9'b000000000};
-reg[7:0] Y_TOPLEFT[2:0];// = {8'b000000000, 8'b000000000, 8'b000000000};
-reg[8:0] X_BOTTOMRIGHT[2:0];// = {9'd320, 9'd320, 9'd320};
-reg[7:0] Y_BOTTOMRIGHT[2:0];// = {8'd240, 8'd240, 8'd240};
-/*reg[8:0] L2_X_TOPLEFT = 9'b000000000;
-reg[7:0] L2_Y_TOPLEFT = 8'b000000000;
-reg[8:0] L2_X_BOTTOMRIGHT = 9'd320;
-reg[7:0] L2_Y_BOTTOMRIGHT = 8'd240;
-reg[8:0] L3_X_TOPLEFT = 9'b000000000;
-reg[7:0] L3_Y_TOPLEFT = 8'b000000000;
-reg[8:0] L3_X_BOTTOMRIGHT = 9'd320;
-reg[7:0] L3_Y_BOTTOMRIGHT = 8'd240;
-*/
+reg[8:0] X_TOPLEFT[2:0];
+reg[7:0] Y_TOPLEFT[2:0];
+reg[8:0] X_BOTTOMRIGHT[2:0];
+reg[7:0] Y_BOTTOMRIGHT[2:0];
+
 reg L_ACTIVE[2:0];// = 1;
-//reg L2_ACTIVE = 1;
-//reg L3_ACTIVE = 1;
 reg FLIP = 0;
+
+reg[8:0] X_OFFSET_[2:0];
+reg[7:0] Y_OFFSET_[2:0];
+
+reg[8:0] X_TOPLEFT_[2:0];
+reg[7:0] Y_TOPLEFT_[2:0];
+reg[8:0] X_BOTTOMRIGHT_[2:0];
+reg[7:0] Y_BOTTOMRIGHT_[2:0];
+
+reg L_ACTIVE_[2:0];// = 1;
+reg FLIP_ = 0;
+
 
 //Background color, default color 0
 reg [7:0]BG_COLOR = 8'h00;
+
+reg [7:0]BG_COLOR_ = 8'h00;
 
 //Color table stuff
 reg ColorRAM_W = 0;
@@ -317,7 +317,7 @@ always @(posedge clk)
 begin
 	SPI_Buffer_Write <= 0;
 	ColorRAM_W <= 0;
-	WriteSprite <= 0;
+	WriteSprite_ <= 0;
 
 	if(RAMDelay)
 	begin
@@ -328,27 +328,27 @@ begin
 	if(WriterReset)
 	begin
 		WriterReset <= 0;
-		X_OFFSET[0] <= 0;
-		X_OFFSET[1] <= 0;
-		X_OFFSET[2] <= 0;
-		Y_OFFSET[0] <= 0;
-		Y_OFFSET[1] <= 0;
-		Y_OFFSET[2] <= 0;
-		X_TOPLEFT[0] <= 0;
-		X_TOPLEFT[1] <= 0;
-		X_TOPLEFT[2] <= 0;
-		Y_TOPLEFT[0] <= 0;
-		Y_TOPLEFT[1] <= 0;
-		Y_TOPLEFT[2] <= 0;
-		X_BOTTOMRIGHT[0] <= 320;
-		X_BOTTOMRIGHT[1] <= 320;
-		X_BOTTOMRIGHT[2] <= 320;
-		Y_BOTTOMRIGHT[0] <= 240;
-		Y_BOTTOMRIGHT[1] <= 240;
-		Y_BOTTOMRIGHT[2] <= 240;
-		L_ACTIVE[0] <= 1;
-		L_ACTIVE[1] <= 1;
-		L_ACTIVE[2] <= 1;
+		X_OFFSET_[0] <= 0;
+		X_OFFSET_[1] <= 0;
+		X_OFFSET_[2] <= 0;
+		Y_OFFSET_[0] <= 0;
+		Y_OFFSET_[1] <= 0;
+		Y_OFFSET_[2] <= 0;
+		X_TOPLEFT_[0] <= 0;
+		X_TOPLEFT_[1] <= 0;
+		X_TOPLEFT_[2] <= 0;
+		Y_TOPLEFT_[0] <= 0;
+		Y_TOPLEFT_[1] <= 0;
+		Y_TOPLEFT_[2] <= 0;
+		X_BOTTOMRIGHT_[0] <= 320;
+		X_BOTTOMRIGHT_[1] <= 320;
+		X_BOTTOMRIGHT_[2] <= 320;
+		Y_BOTTOMRIGHT_[0] <= 240;
+		Y_BOTTOMRIGHT_[1] <= 240;
+		Y_BOTTOMRIGHT_[2] <= 240;
+		L_ACTIVE_[0] <= 1;
+		L_ACTIVE_[1] <= 1;
+		L_ACTIVE_[2] <= 1;
 	end
 	
 	if(SPI_W)
@@ -412,7 +412,7 @@ begin
 							W_Shape[5:0] <= SPI_D[7:2];
 							W_Layer <= SPI_D[1:0];
 							SpriteSelect <= SPI_A[10:3];
-							WriteSprite <= 1;
+							WriteSprite_ <= 1;
 						end
 				endcase
 				
@@ -421,41 +421,41 @@ begin
 			if(SPI_A[19:12] == 8'h82) //Layer settings 0x82000 - 8201C
 			begin
 				case(SPI_A[7:0])
-					8'h00: X_OFFSET[0][8] <= SPI_D[0];
-					8'h01: X_OFFSET[0][7:0] <= SPI_D;
-					8'h02: Y_OFFSET[0] <= SPI_D;
-					8'h03: X_OFFSET[1][8] <= SPI_D[0];
-					8'h04: X_OFFSET[1][7:0] <= SPI_D;
-					8'h05: Y_OFFSET[1] <= SPI_D;
-					8'h06: X_OFFSET[2][8] <= SPI_D[0];
-					8'h07: X_OFFSET[2][7:0] <= SPI_D;
-					8'h08: Y_OFFSET[2] <= SPI_D;
-					8'h09: X_TOPLEFT[0][8] <= SPI_D[0];
-					8'h0A: X_TOPLEFT[0][7:0] <= SPI_D;
-					8'h0B: Y_TOPLEFT[0] <= SPI_D;
-					8'h0C: X_BOTTOMRIGHT[0][8] <= SPI_D[0];
-					8'h0D: X_BOTTOMRIGHT[0][7:0] <= SPI_D;
-					8'h0E: Y_BOTTOMRIGHT[0] <= SPI_D;
-					8'h0F: X_TOPLEFT[1][8] <= SPI_D[0];
-					8'h10: X_TOPLEFT[1][7:0] <= SPI_D;
-					8'h11: Y_TOPLEFT[1] <= SPI_D;
-					8'h12: X_BOTTOMRIGHT[1][8] <= SPI_D[0];
-					8'h13: X_BOTTOMRIGHT[1][7:0] <= SPI_D;
-					8'h14: Y_BOTTOMRIGHT[1] <= SPI_D;
-					8'h15: X_TOPLEFT[2][8] <= SPI_D[0];
-					8'h16: X_TOPLEFT[2][7:0] <= SPI_D;
-					8'h17: Y_TOPLEFT[2] <= SPI_D;
-					8'h18: X_BOTTOMRIGHT[2][8] <= SPI_D[0];
-					8'h19: X_BOTTOMRIGHT[2][7:0] <= SPI_D;
-					8'h1A: Y_BOTTOMRIGHT[2] <= SPI_D;
-					8'h1B: BG_COLOR <= SPI_D;
+					8'h00: X_OFFSET_[0][8] <= SPI_D[0];
+					8'h01: X_OFFSET_[0][7:0] <= SPI_D;
+					8'h02: Y_OFFSET_[0] <= SPI_D;
+					8'h03: X_OFFSET_[1][8] <= SPI_D[0];
+					8'h04: X_OFFSET_[1][7:0] <= SPI_D;
+					8'h05: Y_OFFSET_[1] <= SPI_D;
+					8'h06: X_OFFSET_[2][8] <= SPI_D[0];
+					8'h07: X_OFFSET_[2][7:0] <= SPI_D;
+					8'h08: Y_OFFSET_[2] <= SPI_D;
+					8'h09: X_TOPLEFT_[0][8] <= SPI_D[0];
+					8'h0A: X_TOPLEFT_[0][7:0] <= SPI_D;
+					8'h0B: Y_TOPLEFT_[0] <= SPI_D;
+					8'h0C: X_BOTTOMRIGHT_[0][8] <= SPI_D[0];
+					8'h0D: X_BOTTOMRIGHT_[0][7:0] <= SPI_D;
+					8'h0E: Y_BOTTOMRIGHT_[0] <= SPI_D;
+					8'h0F: X_TOPLEFT_[1][8] <= SPI_D[0];
+					8'h10: X_TOPLEFT_[1][7:0] <= SPI_D;
+					8'h11: Y_TOPLEFT_[1] <= SPI_D;
+					8'h12: X_BOTTOMRIGHT_[1][8] <= SPI_D[0];
+					8'h13: X_BOTTOMRIGHT_[1][7:0] <= SPI_D;
+					8'h14: Y_BOTTOMRIGHT_[1] <= SPI_D;
+					8'h15: X_TOPLEFT_[2][8] <= SPI_D[0];
+					8'h16: X_TOPLEFT_[2][7:0] <= SPI_D;
+					8'h17: Y_TOPLEFT_[2] <= SPI_D;
+					8'h18: X_BOTTOMRIGHT_[2][8] <= SPI_D[0];
+					8'h19: X_BOTTOMRIGHT_[2][7:0] <= SPI_D;
+					8'h1A: Y_BOTTOMRIGHT_[2] <= SPI_D;
+					8'h1B: BG_COLOR_ <= SPI_D;
 					8'h1C:
 						begin
-							L_ACTIVE[0] <= SPI_D[0];
-							L_ACTIVE[1] <= SPI_D[1];
-							L_ACTIVE[2] <= SPI_D[2];
+							L_ACTIVE_[0] <= SPI_D[0];
+							L_ACTIVE_[1] <= SPI_D[1];
+							L_ACTIVE_[2] <= SPI_D[2];
 							ShowTestImage <= SPI_D[3];
-							FLIP <= SPI_D[4];
+							FLIP_ <= SPI_D[4];
 						end
 				endcase
 			end
@@ -500,21 +500,34 @@ assign R_WY = SpriteDataOut[18:11];
 assign R_Shape = SpriteDataOut[10:2];
 assign R_Layer = SpriteDataOut[1:0];
 
+reg[7:0]SpriteWriteAdr = 0;
+reg WriteSprite_ = 0;
+wire[63:0]SpriteDataOut_;
+reg[7:0] SpriteSelect_R_ = 0;
+
 Sprite_RAM	Sprite_RAM_inst (
 	.clock ( clk ),
-	.data ( {W_SpritePosX, W_SpritePosY, W_Visible, W_Wx, W_Wy, W_WX, W_WY, W_Shape, W_Layer} ),
+	.data ( SpriteDataOut_ ),
 	.rdaddress ( SpriteSelect_R ),
-	.wraddress ( SpriteSelect ),
+	.wraddress ( SpriteWriteAdr ),
 	.wren ( WriteSprite ),
 	.q ( SpriteDataOut )
 	);
 
-
+Sprite_RAM	Sprite_RAM_buffer (
+	.clock ( clk ),
+	.data ( {W_SpritePosX, W_SpritePosY, W_Visible, W_Wx, W_Wy, W_WX, W_WY, W_Shape, W_Layer} ),
+	.rdaddress ( SpriteSelect_R_ ),
+	.wraddress ( SpriteSelect ),
+	.wren ( WriteSprite_ ),
+	.q ( SpriteDataOut_ )
+	);
 
 //Renderer
 
 wire[7:0] RenderLine;
-assign RenderLine = line + 1;
+//assign RenderLine = line + 1;
+assign RenderLine = CycleCounter - 9;
 wire RenderRAM_select;
 assign RenderRAM_select = RenderLine[0];
 wire VideoRAM_select;
@@ -558,7 +571,7 @@ begin
 
 	LBRam_rdAddress[VideoRAM_select] <= pixel;
 	
-	if(VideoActive)
+	if(VideoActive && pixelclk)
 	begin
 		GeneratedPixel <= LBRam_dataout_VideoProducer;
 		NewPixelAvailable <= 1;
@@ -597,8 +610,42 @@ reg[7:0] SpriteLineCounter;
 wire[8:0] SpriteLine;
 assign SpriteLine = {1'b0,RenderLine} - R_SpritePosY;
 
+reg[3:0]CopySpriteState = 0;
+
 always @(posedge clk)
 begin
+	WriteSprite <= 0;
+		//The CopySprite state machine
+	case(CopySpriteState)
+		4'h1:
+			begin
+				SpriteSelect_R_ <= 0;
+				SpriteWriteAdr <= 0;
+				
+				CopySpriteState <= 4'h3;
+			end
+			
+		4'h2:
+			begin
+				CopySpriteState <= 4'h3;
+				//SpriteList_in <= SpriteSelect_R;
+				SpriteSelect_R_ <= SpriteSelect_R_ + 1;
+			end
+		
+		4'h3:
+			begin
+				WriteSprite <= 1;
+				SpriteWriteAdr <= SpriteSelect_R_;
+				CopySpriteState <= 4'h2;
+				
+				if(SpriteSelect_R_ == 8'hFF)
+				begin
+					CopySpriteState <= 4'h0;
+				end
+			end
+	endcase
+			
+
 
 	case(RenderSpritesState)
 		4'h1:
@@ -670,32 +717,28 @@ begin
 				NoOfSprites <= 0;
 				SpriteCounter <= 0;
 				CreateSpriteListState <= 4'h2;
-				SpriteList_W <= 0;
 				SpriteSelect_R <= 0;
 			end
 			
 		4'h2:
 			begin
-				CreateSpriteListState <= 4'h3;
-				SpriteList_in <= SpriteSelect_R;
-			end
-		
-		4'h3:
-			begin
 				CreateSpriteListState <= 4'h4;
+				//SpriteList_in <= SpriteSelect_R;
+				SpriteSelect_R <= SpriteSelect_R + 1;
 			end
 		
 		4'h4:
 			begin
-				if(R_Visible && SpriteLine < 32 && RenderLine >= R_Wy && RenderLine <= R_WY)// && R_Layer == SpriteLayer)
+				if(R_Visible && SpriteLine < 32 && RenderLine >= R_Wy && RenderLine <= R_WY && R_Layer == SpriteLayer)
 				begin
 					SpriteList_W <= 1;
 					NoOfSprites <= SpriteCounter;
 					SpriteCounter <= SpriteCounter + 1;
 				end
 				SpriteSelect_R <= SpriteSelect_R + 1;
-				CreateSpriteListState <= 4'h2;
-				if(SpriteSelect_R == 8'hFF)
+				SpriteList_in <= SpriteSelect_R - 1;
+				//CreateSpriteListState <= 4'h2;
+				if(SpriteSelect_R == 8'h00)
 				begin
 					CreateSpriteListState <= 4'h0;
 					NoOfSprites <= SpriteCounter;
@@ -828,11 +871,41 @@ begin
 			begin
 				if(lineclock)
 				begin
-					RendererState <= 1; //New line!
+					if(CycleCounter == 8)
+					begin
+						X_OFFSET[0] <= X_OFFSET_[0];
+						X_OFFSET[1] <= X_OFFSET_[1];
+						X_OFFSET[2] <= X_OFFSET_[2];
+						Y_OFFSET[0] <= Y_OFFSET_[0];
+						Y_OFFSET[1] <= Y_OFFSET_[1];
+						Y_OFFSET[2] <= Y_OFFSET_[2];
+						X_TOPLEFT[0] <= X_TOPLEFT_[0];
+						X_TOPLEFT[1] <= X_TOPLEFT_[1];
+						X_TOPLEFT[2] <= X_TOPLEFT_[2];
+						Y_TOPLEFT[0] <= Y_TOPLEFT_[0];
+						Y_TOPLEFT[1] <= Y_TOPLEFT_[1];
+						Y_TOPLEFT[2] <= Y_TOPLEFT_[2];
+						X_BOTTOMRIGHT[0] <= X_BOTTOMRIGHT_[0];
+						X_BOTTOMRIGHT[1] <= X_BOTTOMRIGHT_[1];
+						X_BOTTOMRIGHT[2] <= X_BOTTOMRIGHT_[2];
+						Y_BOTTOMRIGHT[0] <= Y_BOTTOMRIGHT_[0];
+						Y_BOTTOMRIGHT[1] <= Y_BOTTOMRIGHT_[1];
+						Y_BOTTOMRIGHT[2] <= Y_BOTTOMRIGHT_[2];
+						L_ACTIVE[0] <= L_ACTIVE_[0];
+						L_ACTIVE[1] <= L_ACTIVE_[1];
+						L_ACTIVE[2] <= L_ACTIVE_[2];
+						BG_COLOR <= BG_COLOR_;
+						CopySpriteState <= 1;
+					end			
+				
 					WriteToRAMState <= 1; //Start the WriteToRam state machine
-					FillBackgroundState <= 1; //Start fill background state machine
-					SpriteLayer <= 3;
-					CreateSpriteListState <= 1;
+					if(CycleCounter > 8)
+					begin
+						RendererState <= 1; //New line!
+						FillBackgroundState <= 1; //Start fill background state machine
+						SpriteLayer <= 3;
+						CreateSpriteListState <= 1;
+					end
 				end
 			end
 			
@@ -841,7 +914,7 @@ begin
 			begin
 				if(!WriteToRAMState && !FillBackgroundState && !CreateSpriteListState) // Are these done?
 				begin
-					//RenderSpritesState <= 1; 
+					RenderSpritesState <= 1; 
 					RendererState <= 8'h02;
 				end
 			end
@@ -863,7 +936,7 @@ begin
 			begin
 				if(!CreateSpriteListState && !RenderLayerState)
 				begin
-					//RenderSpritesState <= 1; 
+					RenderSpritesState <= 1; 
 					RendererState <= 8'h04;
 				end
 			end
@@ -885,7 +958,7 @@ begin
 			begin
 				if(!CreateSpriteListState && !RenderLayerState)
 				begin
-					//RenderSpritesState <= 1; 
+					RenderSpritesState <= 1; 
 					RendererState <= 8'h06;
 				end
 			end	
